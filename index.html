@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Materi sudut dan kuadran dengan penjelasan sejarah, perhitungan bertahap, serta simulasi algoritma Excel.">
+  <title>Sudut & Kuadran — Belajar dengan Excel</title>
+  <style>
+    :root {
+      --ink: #18213c; --muted: #69738a; --line: #e3e7f0; --paper: #fff;
+      --bg: #f6f7fb; --blue: #6954ed; --blue-soft: #f0edff; --green: #17875f;
+      --green-soft: #eaf7f0; --amber: #a96813; --amber-soft: #fff4e3;
+      --red: #b34242; --red-soft: #fff0ef; --shadow: 0 18px 48px #27345d12;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 "Segoe UI", Arial, sans-serif; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid #e8eaf2; background: #ffffffeb; backdrop-filter: blur(14px); }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; }
+    .brand-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 13px; color: white; background: linear-gradient(145deg, #806cff, #5540df); box-shadow: 0 6px 15px #6954ed44; font-size: 23px; }
+    nav { display: flex; gap: 8px; font-size: 14px; }
+    nav a { padding: 8px 13px; border-radius: 9px; color: var(--muted); text-decoration: none; transition: .2s ease; }
+    nav a:hover { color: var(--blue); background: var(--blue-soft); }
+    .hero { position: relative; overflow: hidden; padding: 68px 0 64px; color: #fff; background: radial-gradient(ellipse at 80% 10%, #765eff45, transparent 34%), radial-gradient(ellipse at 12% 110%, #18c99b25, transparent 38%), #111a35; }
+    .hero::after { position: absolute; inset: 0; background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(90deg, transparent 20%, #000 100%); content: ""; pointer-events: none; }
+    .hero-layout { position: relative; z-index: 1; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 42px; }
+    .eyebrow { display: inline-block; padding: 6px 12px; border: 1px solid #ffffff2b; border-radius: 99px; color: #d7d1ff; background: #ffffff0d; font-size: 11px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; }
+    h1 { margin: 19px 0 13px; font-size: clamp(40px, 6vw, 64px); letter-spacing: -2.4px; line-height: 1.06; }
+    .hero p { max-width: 650px; margin: 0; color: #c1c9df; font-size: 17px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .button { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; padding: 0 17px; border: 1px solid var(--line); border-radius: 11px; background: white; color: var(--ink); font-weight: 750; text-decoration: none; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px #17243b18; }
+    .hero .button { border-color: #ffffff30; background: #ffffff0c; color: white; }
+    .hero .button.primary { border-color: #53d5b3; background: #53d5b3; color: #102c37; }
+    .hero-art { position: relative; display: grid; min-height: 310px; place-items: center; border: 1px solid #ffffff20; border-radius: 26px; background: linear-gradient(145deg, #ffffff12, #ffffff05); box-shadow: inset 0 1px #ffffff18, 0 25px 60px #080f2570; }
+    .hero-art::before, .hero-art::after { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #54dabb; box-shadow: 0 0 24px #54dabb; content: ""; }
+    .hero-art::before { top: 20%; right: 17%; }
+    .hero-art::after { bottom: 17%; left: 18%; width: 7px; height: 7px; opacity: .7; }
+    .hero-art svg { width: min(100%, 360px); height: auto; overflow: visible; }
+    .art-caption { position: absolute; right: 20px; bottom: 17px; left: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #aeb8d2; font-size: 11px; letter-spacing: .9px; }
+    .art-caption strong { color: #fff; font-size: 14px; letter-spacing: 0; }
+    .art-caption i { color: #54dabb; font-style: normal; }
+    main { padding-bottom: 62px; }
+    section { scroll-margin-top: 22px; }
+    .section { margin-top: 52px; }
+    .section h2 { position: relative; margin: 0 0 8px; padding-left: 15px; font-size: clamp(23px, 3vw, 29px); letter-spacing: -.7px; }
+    .section h2::before { position: absolute; top: 5px; bottom: 5px; left: 0; width: 4px; border-radius: 8px; background: linear-gradient(var(--blue), #39cda7); content: ""; }
+    .lead { margin: 0 0 17px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card, .panel { border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: var(--shadow); }
+    .card { position: relative; overflow: hidden; padding: 23px; transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 22px 48px #27345d1c; }
+    .card::after { position: absolute; top: -34px; right: -34px; width: 90px; height: 90px; border: 1px solid #6954ed1a; border-radius: 50%; box-shadow: 0 0 0 12px #6954ed08, 0 0 0 24px #6954ed05; content: ""; pointer-events: none; }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .tag { display: inline-block; margin-bottom: 12px; padding: 4px 9px; border-radius: 7px; background: var(--blue-soft); color: #5140ca; font-size: 11px; font-weight: 800; }
+    .callout { margin-top: 15px; padding: 15px 17px; border: 1px solid #dcd7ff; border-left: 4px solid var(--blue); border-radius: 12px; background: linear-gradient(110deg, #f3f0ff, #f9f8ff); color: #41446d; font-size: 14px; }
+    .formula { overflow-x: auto; padding: 17px 19px; border: 1px solid #e4e6f0; border-radius: 13px; background: linear-gradient(120deg, #fff, #f7f8ff); color: #4a43aa; font: 14px/1.9 Consolas, "Courier New", monospace; }
+    .lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .75fr); gap: 16px; }
+    .panel { padding: 23px; }
+    .panel h3 { margin: 0; font-size: 19px; }
+    .panel .sub { margin: 4px 0 17px; color: var(--muted); font-size: 14px; }
+    .input-grid { display: grid; grid-template-columns: 1fr 150px; gap: 10px; }
+    label { display: block; }
+    .label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    input, select { width: 100%; height: 45px; padding: 0 11px; border: 1px solid #d5deea; border-radius: 9px; background: #fff; color: var(--ink); font: inherit; }
+    input:focus, select:focus { outline: 3px solid #5368ef22; border-color: var(--blue); }
+    .error { min-height: 23px; margin: 5px 0 0; color: var(--red); font-size: 13px; }
+    .steps { display: grid; gap: 8px; margin-top: 7px; }
+    .step { padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; background: linear-gradient(110deg, #fbfbff, #fff); }
+    .step b { display: block; margin-bottom: 2px; color: var(--muted); font-size: 11px; letter-spacing: .5px; text-transform: uppercase; }
+    .step code { font: 13px/1.5 Consolas, "Courier New", monospace; overflow-wrap: anywhere; }
+    .output-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 11px; }
+    .output { padding: 11px 13px; border: 1px solid #d9eee3; border-radius: 11px; background: linear-gradient(120deg, #eff9f3, #f8fcf9); }
+    .output span { display: block; color: #557366; font-size: 11px; }
+    .output strong { font-size: 15px; }
+    .sheet-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 22px #27345d08; }
+    table { width: 100%; border-collapse: collapse; background: white; font-size: 13px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #f1f2fb; color: #4c5873; font-size: 12px; white-space: nowrap; }
+    tbody tr:hover { background: #fafaff; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .tests td:first-child { font-weight: 700; white-space: nowrap; }
+    .valid { color: var(--green); font-weight: 700; }
+    .invalid { color: var(--red); font-weight: 700; }
+    .test-actions { display: flex; flex-wrap: wrap; gap: 9px; margin: 14px 0 12px; }
+    .test-actions .button { min-height: 38px; font-size: 13px; }
+    .row-actions { display: flex; gap: 7px; }
+    .text-button { padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--blue); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .text-button.delete { color: var(--red); }
+    .edit-form { display: grid; grid-template-columns: minmax(160px, 1fr) 150px auto auto; align-items: end; gap: 9px; margin: 0 0 14px; padding: 14px; border: 1px solid var(--line); border-radius: 11px; background: #fafbfd; }
+    .edit-form[hidden] { display: none; }
+    .edit-form .button { min-height: 42px; }
+    .small { color: var(--muted); font-size: 13px; }
+    .quadrants { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+    .q { padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(145deg, #fff, #fafaff); box-shadow: 0 8px 20px #27345d08; transition: transform .18s ease; }
+    .q:hover { transform: translateY(-3px); }
+    .q:nth-child(2) { border-top: 3px solid #38b88d; }
+    .q:nth-child(3) { border-top: 3px solid #f1b347; }
+    .q:nth-child(4) { border-top: 3px solid #ed7797; }
+    .q strong { display: block; }
+    .q span { color: var(--muted); font-size: 13px; }
+    .refs { padding-left: 20px; color: var(--muted); font-size: 13px; }
+    .refs li { margin: 5px 0; }
+    footer { padding: 26px 0; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 13px; }
+    @media (max-width: 760px) {
+      .hero-layout { grid-template-columns: 1fr; gap: 28px; }
+      .hero-art { min-height: 260px; }
+      nav { gap: 11px; font-size: 12px; }
+      .grid { grid-template-columns: 1fr; }
+      .lab { grid-template-columns: 1fr; }
+      .quadrants { grid-template-columns: 1fr 1fr; }
+      .edit-form { grid-template-columns: 1fr 130px; }
+    }
+    @media (max-width: 450px) {
+      .wrap { width: calc(100% - 26px); }
+      .brand { font-size: 14px; }
+      nav { gap: 8px; }
+      nav a { font-size: 11px; }
+      .input-grid { grid-template-columns: 1fr 125px; }
+      .hero { padding: 48px 0; }
+      .hero-art { min-height: 220px; }
+      .panel { padding: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#"><span class="brand-icon" aria-hidden="true">∠</span>Sudut &amp; Kuadran</a>
+      <nav aria-label="Navigasi">
+        <a href="#dasar">Dasar</a><a href="#excel">Metode Excel</a><a href="#uji">Pengujian</a>
+      </nav>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="wrap hero-layout">
+      <div class="hero-copy">
+        <span class="eyebrow">Matematika · Trigonometri dasar</span>
+        <h1>Sudut, putaran,<br>dan empat kuadran.</h1>
+        <p>Pelajari asal-usul pengukuran sudut, pahami perhitungannya, lalu ikuti algoritma spreadsheet Excel langkah demi langkah—termasuk uji input dan pembanding hitung manual.</p>
+        <div class="actions">
+          <a class="button primary" href="#excel">Coba simulasi Excel <span aria-hidden="true">&nbsp;↓</span></a>
+          <a class="button" href="#dasar">Pelajari konsep</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 360 260" role="presentation">
+          <defs>
+            <linearGradient id="ray" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#57d8b7"/>
+              <stop offset="1" stop-color="#a79aff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="180" cy="126" r="87" fill="#ffffff05" stroke="#ffffff36" stroke-width="1.5"/>
+          <line x1="62" y1="126" x2="298" y2="126" stroke="#ffffff50" stroke-width="1.5"/>
+          <line x1="180" y1="228" x2="180" y2="24" stroke="#ffffff50" stroke-width="1.5"/>
+          <line x1="180" y1="126" x2="241.5" y2="64.5" stroke="url(#ray)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 220 126 A 40 40 0 0 0 208.3 97.7" fill="none" stroke="#57d8b7" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="241.5" cy="64.5" r="7" fill="#63e2c2" stroke="#ddfff6" stroke-width="2"/>
+          <circle cx="180" cy="126" r="5" fill="#fff"/>
+          <text x="298" y="119" fill="#b9c3dc" font-size="12" font-family="Segoe UI, Arial">x</text>
+          <text x="188" y="29" fill="#b9c3dc" font-size="12" font-family="Segoe UI, Arial">y</text>
+          <text x="230" y="102" fill="#d8fff4" font-size="13" font-weight="700" font-family="Segoe UI, Arial">45°</text>
+          <text x="184" y="158" fill="#b9c3dc" font-size="11" font-family="Segoe UI, Arial">0°</text>
+        </svg>
+        <div class="art-caption"><span>CONTOH SUDUT</span><strong>45° <i>=</i> π/4 rad</strong></div>
+      </div>
+    </div>
+  </div>
+  <main class="wrap">
+    <section class="section" id="dasar">
+      <h2>1. Dasar historis dan matematis</h2>
+      <p class="lead">Dari pembagian lingkaran hingga posisi sudut pada bidang koordinat.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Sejarah</span>
+          <h3>Mengapa 360 derajat?</h3>
+          <p>Bangsa Babilonia memakai sistem bilangan berbasis 60 dalam perhitungan dan astronomi. Pembagian lingkaran menjadi 360 derajat berkembang dalam tradisi astronomi Babilonia dan diteruskan oleh ahli matematika Yunani. Alasan persis pemilihan 360 tidak diketahui secara pasti; banyak pembaginya yang mudah digunakan dan kaitannya dengan kalender 360 hari sering disebut sebagai penjelasan yang mungkin, bukan kepastian sejarah.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Konsep</span>
+          <h3>Derajat dan radian</h3>
+          <p>Derajat membagi satu putaran penuh menjadi 360 bagian. Radian mengukur sudut melalui perbandingan panjang busur terhadap jari-jari. Pada satu lingkaran penuh, kelilingnya 2πr sehingga sudutnya 2π radian.</p>
+          <div class="callout"><b>Kesetaraan penting:</b> 360° = 2π rad, maka 180° = π rad.</div>
+        </article>
+        <article class="card">
+          <span class="tag">Posisi standar</span>
+          <h3>Arah dan kuadran</h3>
+          <p>Titik awal sudut berada pada sumbu X positif. Putaran positif berlawanan arah jarum jam, sedangkan putaran negatif searah jarum jam. Sumbu X dan Y membagi bidang menjadi empat kuadran.</p>
+        </article>
+      </div>
+      <div class="section">
+        <h3>Rumus konversi dan metode hitung</h3>
+        <div class="formula">
+          radian = derajat × π / 180<br>
+          derajat = radian × 180 / π<br>
+          putaran penuh: 360° = 2π rad
+        </div>
+        <div class="callout"><b>Normalisasi tanpa fungsi MOD:</b> bagi sudut dengan 360, ambil bilangan bulat bawah sebagai jumlah putaran, lalu kurangi putaran penuh tersebut. Secara matematis: n = INT(θ / 360), θ<sub>normal</sub> = θ − 360n. Hasilnya berada pada rentang 0° sampai kurang dari 360°, termasuk untuk sudut negatif.</div>
+      </div>
+      <div class="section">
+        <h3>Ringkasan empat kuadran</h3>
+        <div class="quadrants">
+          <div class="q"><strong>Kuadran I</strong><span>0° &lt; θ &lt; 90° · x+, y+</span></div>
+          <div class="q"><strong>Kuadran II</strong><span>90° &lt; θ &lt; 180° · x−, y+</span></div>
+          <div class="q"><strong>Kuadran III</strong><span>180° &lt; θ &lt; 270° · x−, y−</span></div>
+          <div class="q"><strong>Kuadran IV</strong><span>270° &lt; θ &lt; 360° · x+, y−</span></div>
+        </div>
+        <p class="small">Sudut tepat pada 0°, 90°, 180°, atau 270° berada di sumbu, bukan di dalam kuadran.</p>
+      </div>
+      <div class="section">
+        <h3>Sumber bacaan</h3>
+        <ol class="refs">
+          <li>Otto Neugebauer, <i>The Exact Sciences in Antiquity</i>, edisi ke-2, Brown University Press, 1957 — sejarah matematika dan astronomi Babilonia.</li>
+          <li>Carl B. Boyer dan Uta C. Merzbach, <i>A History of Mathematics</i>, edisi ke-3, Wiley, 2011 — perkembangan konsep sudut dan geometri.</li>
+          <li>NIST, <i>Guide for the Use of the International System of Units (SI), NIST SP 811</i>, Appendix B — definisi radian dan satuan sudut.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="excel">
+      <h2>2. Implementasi algoritma di Excel</h2>
+      <p class="lead">Simulasi spreadsheet berikut menunjukkan input, rumus tiap tahap, dan output. Algoritma memakai INT dan pengurangan putaran, bukan MOD untuk menggantikan prosesnya.</p>
+      <div class="lab">
+        <article class="panel">
+          <h3>Lembar kerja: Konversi &amp; posisi</h3>
+          <p class="sub">Masukkan angka desimal (titik atau koma), lalu pilih satuan. Untuk menjaga presisi, sudut dibatasi hingga ±100.000°.</p>
+          <div class="input-grid">
+            <label><span class="label">Input sudut</span><input id="angle" type="text" inputmode="decimal" value="765" aria-label="Input sudut"></label>
+            <label><span class="label">Satuan input</span><select id="unit" aria-label="Pilih satuan"><option value="deg">Derajat (°)</option><option value="rad">Radian</option></select></label>
+          </div>
+          <p class="error" id="error" role="alert"></p>
+          <div class="steps" aria-live="polite">
+            <div class="step"><b>Tahap 1 · Konversi ke derajat (sel C2)</b><code id="step1"></code></div>
+            <div class="step"><b>Tahap 2 · Banyak putaran penuh (sel E2)</b><code id="step2"></code></div>
+            <div class="step"><b>Tahap 3 · Sudut sisa (sel F2)</b><code id="step3"></code></div>
+            <div class="step"><b>Tahap 4 · Tentukan sumbu/kuadran (sel G2)</b><code id="step4"></code></div>
+          </div>
+          <div class="output-grid">
+            <div class="output"><span>Sudut derajat</span><strong id="degreesOut">—</strong></div>
+            <div class="output"><span>Sudut radian</span><strong id="radiansOut">—</strong></div>
+            <div class="output"><span>Sudut sisa 0°–&lt;360°</span><strong id="normalOut">—</strong></div>
+            <div class="output"><span>Posisi akhir</span><strong id="quadrantOut">—</strong></div>
+          </div>
+        </article>
+        <aside class="panel">
+          <h3>Susunan kolom Excel</h3>
+          <p class="sub">Kolom A2 berisi nilai 765 dan B2 berisi satuan <code>deg</code>. Rumus memakai nama fungsi Excel berbahasa Inggris dan pemisah koma.</p>
+          <div class="sheet-wrap">
+            <table>
+              <thead><tr><th>Sel</th><th>Isi / rumus</th><th>Makna</th></tr></thead>
+              <tbody>
+                <tr><td>A2</td><td>765</td><td>Input sudut</td></tr>
+                <tr><td>B2</td><td><code>deg</code></td><td>Satuan input (<code>deg</code> atau <code>rad</code>)</td></tr>
+                <tr><td>C2</td><td><code>=IF(OR(NOT(ISNUMBER(A2)),NOT(OR(B2="deg",B2="rad"))),"",IF(B2="deg",A2,A2*180/PI()))</code></td><td>Konversi menjadi derajat</td></tr>
+                <tr><td>D2</td><td><code>=IF(NOT(ISNUMBER(C2)),"Input tidak valid",IF(ABS(C2)&gt;100000,"Input tidak valid","Valid"))</code></td><td>Validasi input dan batas presisi</td></tr>
+                <tr><td>E2</td><td><code>=IF(D2="Valid",INT(C2/360),"")</code></td><td>Jumlah putaran penuh</td></tr>
+                <tr><td>F2</td><td><code>=IF(D2="Valid",IF(OR(ABS(C2-360*E2)&lt;1E-9,ABS(C2-360*E2-360)&lt;1E-9),0,IF(ABS(C2-360*E2-90)&lt;1E-9,90,IF(ABS(C2-360*E2-180)&lt;1E-9,180,IF(ABS(C2-360*E2-270)&lt;1E-9,270,ROUND(C2-360*E2,10))))),"")</code></td><td>Sudut sisa; nilai dekat sumbu dibulatkan</td></tr>
+                <tr><td>G2</td><td><code>=IF(D2&lt;&gt;"Valid","Input tidak valid",IF(ABS(F2)&lt;1E-9,"Sumbu X+",IF(ABS(F2-90)&lt;1E-9,"Sumbu Y+",IF(ABS(F2-180)&lt;1E-9,"Sumbu X-",IF(ABS(F2-270)&lt;1E-9,"Sumbu Y-",IF(F2&lt;90,"Kuadran I",IF(F2&lt;180,"Kuadran II",IF(F2&lt;270,"Kuadran III","Kuadran IV"))))))))</code></td><td>Posisi sudut (toleransi 10<sup>−9</sup>°)</td></tr>
+                <tr><td>H2</td><td><code>=IF(D2="Valid",C2*PI()/180,"")</code></td><td>Hasil dalam radian</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">Rumus C2 menerima satuan derajat maupun radian; F2 menggunakan pengurangan putaran penuh, bukan <code>MOD</code>. Jika Excel memakai lokal Indonesia, nama fungsi dan pemisah argumen mungkin perlu disesuaikan. Batas ±100.000° menjaga perhitungan sisa tetap andal pada presisi angka Excel/JavaScript.</p>
+        </aside>
+      </div>
+      <div class="callout"><b>Jejak hitung manual untuk 765°:</b> INT(765/360) = 2 putaran; 765 − (2 × 360) = 45°; 45° berada di Kuadran I; radian = 45 × π / 180 = π/4 ≈ 0,7854 rad.</div>
+    </section>
+
+    <section class="section" id="uji">
+      <h2>3. Fungsionalitas dan pengujian</h2>
+      <p class="lead">Setiap baris memperlihatkan jejak hitung n = ⌊θ/360⌋ dan θ<sub>sisa</sub> = θ − 360n agar dapat diperiksa manual. Kasus radian dan sudut tepat pada sumbu ikut diuji.</p>
+      <div class="test-actions">
+        <button class="button primary" id="addQuestion" type="button">+ Tambah soal</button>
+        <button class="button" id="resetQuestions" type="button">Kembalikan soal contoh</button>
+      </div>
+      <form class="edit-form" id="questionForm" hidden>
+        <label><span class="label">Nilai soal (angka atau teks untuk uji input)</span><input id="questionValue" type="text" inputmode="decimal" placeholder="Contoh: -45 atau abc" required></label>
+        <label><span class="label">Satuan</span><select id="questionUnit"><option value="deg">Derajat (°)</option><option value="rad">Radian</option></select></label>
+        <button class="button primary" id="saveQuestion" type="submit">Simpan soal</button>
+        <button class="button" id="cancelQuestion" type="button">Batal</button>
+      </form>
+      <div class="sheet-wrap">
+        <table class="tests">
+          <thead><tr><th>Input</th><th>Hitung manual / acuan</th><th>Output (desimal 6 angka)</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="questionRows"></tbody>
+        </table>
+      </div>
+      <p class="small">Gunakan “Ubah” untuk mengedit soal, “Hapus” untuk menggantinya dengan soal buatan sendiri, atau “Tambah soal” untuk menambah kasus. Soal yang diedit hanya mengubah daftar pengujian ini, bukan input kalkulator Excel di atas. Daftar kembali ke soal contoh saat halaman dimuat ulang. Konversi π pada contoh di atas eksak dalam bentuk pecahan π; toleransi pembanding desimal ±0,0001 rad. Untuk meredam galat floating point, selisih kurang dari 10<sup>−9</sup>° terhadap sumbu dianggap tepat pada sumbu. Input kosong, teks, nilai tak hingga, dan sudut di luar ±100.000° ditolak; sudut pada sumbu dilaporkan sebagai sumbu.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">Materi belajar sudut · Simulasi algoritma spreadsheet dengan HTML, CSS, dan JavaScript</div></footer>
+  <script>
+    const angleField = document.getElementById("angle");
+    const unitField = document.getElementById("unit");
+    const errorBox = document.getElementById("error");
+    const questionRows = document.getElementById("questionRows");
+    const questionForm = document.getElementById("questionForm");
+    const questionValue = document.getElementById("questionValue");
+    const questionUnit = document.getElementById("questionUnit");
+    const initialQuestions = [
+      { value: "45", unit: "deg" },
+      { value: "135", unit: "deg" },
+      { value: "225", unit: "deg" },
+      { value: "315", unit: "deg" },
+      { value: "-45", unit: "deg" },
+      { value: "90", unit: "deg" },
+      { value: "360", unit: "deg" },
+      { value: "1.5707963267948966", unit: "rad" },
+      { value: "abc", unit: "deg" }
+    ];
+    let questions = initialQuestions.map(question => ({ ...question }));
+    let editingIndex = null;
+
+    const MAX_DEGREES = 100000;
+    const AXIS_TOLERANCE = 1e-9;
+    const display = (id, value) => { document.getElementById(id).textContent = value; };
+    const numberText = (value, places = 4) => Number(value.toFixed(places)).toString();
+
+    function parseAngleInput(raw) {
+      const value = raw.trim().replace(/−/g, "-");
+      if (!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?$/.test(value)) return null;
+      const parsed = Number(value.replace(",", "."));
+      return Number.isFinite(parsed) ? parsed : null;
+    }
+
+    function toDegrees(value, unit) {
+      const degrees = unit === "rad" ? value * 180 / Math.PI : value;
+      return Number.isFinite(degrees) && Math.abs(degrees) <= MAX_DEGREES ? degrees : null;
+    }
+
+    function normalizeDegrees(degrees) {
+      const turns = Math.floor(degrees / 360);
+      let normalized = degrees - 360 * turns;
+      if (Math.abs(normalized) < AXIS_TOLERANCE || Math.abs(normalized - 360) < AXIS_TOLERANCE) normalized = 0;
+      else {
+        for (const axis of [90, 180, 270]) {
+          if (Math.abs(normalized - axis) < AXIS_TOLERANCE) {
+            normalized = axis;
+            break;
+          }
+        }
+      }
+      normalized = Number(normalized.toFixed(10));
+      return { turns, normalized };
+    }
+
+    function quadrantFor(normalized) {
+      if (normalized === 0) return "Sumbu X positif";
+      if (normalized === 90) return "Sumbu Y positif";
+      if (normalized === 180) return "Sumbu X negatif";
+      if (normalized === 270) return "Sumbu Y negatif";
+      if (normalized < 90) return "Kuadran I";
+      if (normalized < 180) return "Kuadran II";
+      if (normalized < 270) return "Kuadran III";
+      return "Kuadran IV";
+    }
+
+    function clearResults() {
+      ["step1", "step2", "step3", "step4", "degreesOut", "radiansOut", "normalOut", "quadrantOut"].forEach(id => display(id, "—"));
+    }
+
+    function calculate() {
+      const input = parseAngleInput(angleField.value);
+      if (input === null) {
+        errorBox.textContent = "Input tidak valid. Masukkan angka desimal, misalnya 45 atau -0,785398 untuk radian.";
+        clearResults();
+        return;
+      }
+
+      const degrees = toDegrees(input, unitField.value);
+      if (degrees === null) {
+        errorBox.textContent = "Sudut setara harus berada di antara −100.000° dan 100.000° agar perhitungan tetap presisi.";
+        clearResults();
+        return;
+      }
+
+      errorBox.textContent = "";
+      const { turns, normalized } = normalizeDegrees(degrees);
+      const radians = degrees * Math.PI / 180;
+      const position = quadrantFor(normalized);
+      const excelDegreeFormula = `=IF(B2="deg",A2,A2*180/PI()) → ${numberText(degrees, 12)}°`;
+
+      display("step1", `${excelDegreeFormula.replace(" → ", " → ≈")}`);
+      display("step2", `=IF(D2="Valid",INT(C2/360),"") → ${turns} putaran`);
+      display("step3", `F2 = sisa C2−360×E2; dibulatkan 10 desimal dan nilai dekat sumbu diset tepat ke sumbu → ≈${numberText(normalized, 10)}°`);
+      display("step4", `Rumus IF bertingkat pada G2 → ${position}`);
+      display("degreesOut", `${numberText(degrees, 10)}°`);
+      display("radiansOut", `${numberText(radians, 10)} rad`);
+      display("normalOut", `${numberText(normalized, 10)}°`);
+      display("quadrantOut", position);
+    }
+
+    function questionResult(question) {
+      const input = parseAngleInput(question.value);
+      if (input === null) {
+        return { valid: false, process: "Format bukan angka desimal; perhitungan dihentikan.", expected: "Input tidak valid; tidak ada output numerik." };
+      }
+      const degrees = toDegrees(input, question.unit);
+      if (degrees === null) {
+        return { valid: false, process: "Sudut setara di luar batas ±100.000°; perhitungan dihentikan.", expected: "Input di luar rentang presisi." };
+      }
+      const { turns, normalized } = normalizeDegrees(degrees);
+      const radians = degrees * Math.PI / 180;
+      const process = question.unit === "rad"
+        ? `θ≈${numberText(input, 12)} rad × 180/π ≈ ${numberText(degrees, 12)}°; n=⌊${numberText(degrees, 12)}/360⌋=${turns}; sisa≈${numberText(normalized, 10)}°`
+        : `n=⌊${numberText(degrees, 12)}/360⌋=${turns}; sisa≈${numberText(degrees, 12)}−360(${turns})=${numberText(normalized, 10)}°`;
+      return {
+        valid: true,
+        process,
+        expected: `${numberText(degrees, 6)}°; ≈${numberText(radians, 6)} rad; ${numberText(normalized, 6)}°; ${quadrantFor(normalized)}`
+      };
+    }
+
+    function renderQuestions() {
+      questionRows.replaceChildren();
+      questions.forEach((question, index) => {
+        const result = questionResult(question);
+        const row = document.createElement("tr");
+        const inputCell = document.createElement("td");
+        inputCell.textContent = `${question.value} ${question.unit === "rad" ? "rad" : "°"}`;
+        const processCell = document.createElement("td");
+        processCell.textContent = result.process;
+        const expectedCell = document.createElement("td");
+        expectedCell.textContent = result.expected;
+        const statusCell = document.createElement("td");
+        statusCell.textContent = result.valid ? "Valid" : "Tidak valid";
+        statusCell.className = result.valid ? "valid" : "invalid";
+        const actionsCell = document.createElement("td");
+        const actions = document.createElement("div");
+        actions.className = "row-actions";
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "text-button";
+        editButton.textContent = "Ubah";
+        editButton.setAttribute("aria-label", `Ubah soal ${index + 1}`);
+        editButton.addEventListener("click", () => openQuestionForm(index));
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "text-button delete";
+        deleteButton.textContent = "Hapus";
+        deleteButton.setAttribute("aria-label", `Hapus soal ${index + 1}`);
+        deleteButton.addEventListener("click", () => {
+          questions.splice(index, 1);
+          renderQuestions();
+        });
+        actions.append(editButton, deleteButton);
+        actionsCell.append(actions);
+        row.append(inputCell, processCell, expectedCell, statusCell, actionsCell);
+        questionRows.append(row);
+      });
+    }
+
+    function openQuestionForm(index) {
+      editingIndex = index;
+      questionForm.hidden = false;
+      if (index === null) {
+        questionValue.value = "";
+        questionUnit.value = "deg";
+        document.getElementById("saveQuestion").textContent = "Tambah soal";
+      } else {
+        questionValue.value = questions[index].value;
+        questionUnit.value = questions[index].unit;
+        document.getElementById("saveQuestion").textContent = "Simpan perubahan";
+      }
+      questionValue.focus();
+    }
+
+    document.getElementById("addQuestion").addEventListener("click", () => openQuestionForm(null));
+    document.getElementById("cancelQuestion").addEventListener("click", () => {
+      questionForm.hidden = true;
+      editingIndex = null;
+    });
+    document.getElementById("resetQuestions").addEventListener("click", () => {
+      questions = initialQuestions.map(question => ({ ...question }));
+      questionForm.hidden = true;
+      editingIndex = null;
+      renderQuestions();
+    });
+    questionForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const question = { value: questionValue.value.trim(), unit: questionUnit.value };
+      if (!question.value) {
+        questionValue.focus();
+        return;
+      }
+      if (editingIndex === null) questions.push(question);
+      else questions[editingIndex] = question;
+      questionForm.hidden = true;
+      editingIndex = null;
+      renderQuestions();
+    });
+
+    angleField.addEventListener("input", calculate);
+    unitField.addEventListener("change", calculate);
+    calculate();
+    renderQuestions();
+  </script>
+</body>
+</html>
